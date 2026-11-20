@@ -80,9 +80,9 @@ MCP 클라이언트 ──stdio──> model-compose (mcp-server 컨트롤러)
 
 | 환경 변수 | 기본값 | 예시 | 내용 |
 | :---: | :---: | --- | --- |
-| `MEDIA_DOWNLOAD_DIRECTORY` | `~/Downloads/media` | | 파일 저장 위치 |
-| `MEDIA_DOWNLOAD_BROWSER_PROFILE` | ✗ | | 로그인 상태를 저장할 브라우저 프로필 디렉터리의 절대 경로. 비우면 서버가 꺼질 때 로그인 상태도 사라집니다 |
-| `MEDIA_DOWNLOAD_BROWSER_CHANNEL` | `chrome` | `chrome`, `msedge` 등 | 띄울 브라우저 |
+| `MEDIA_DOWNLOAD_DIRECTORY` | `~/Downloads/media` | | 파일 저장 위치. |
+| `MEDIA_DOWNLOAD_BROWSER_PROFILE` | ✗ | | 로그인 상태를 저장할 브라우저 프로필 디렉터리의 절대 경로. 비우면 서버가 꺼질 때 로그인 상태도 사라집니다. |
+| `MEDIA_DOWNLOAD_BROWSER_CHANNEL` | `chrome` | `chrome`, `msedge` 등 | 띄울 브라우저. |
 
 ## 로그인이 필요한 사이트
 

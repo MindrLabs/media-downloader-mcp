@@ -8,11 +8,11 @@
 
 | 工具 | 何时需要 | 位置 |
 | :---: | :---: | --- |
-| [uv](https://docs.astral.sh/uv/) | 始终 | `PATH`，并用 `uv tool update-shell` 把工具目录也加入 `PATH` |
-| [Git](https://git-scm.com/) | 始终 | `PATH` |
-| [ffmpeg](https://ffmpeg.org/) | 始终 | `PATH` |
-| [Deno](https://deno.com/) 等 JS 运行时 | YouTube | `PATH` |
-| Google Chrome | 需要登录的网站 | 安装即可，也可用 `MEDIA_DOWNLOAD_BROWSER_CHANNEL` 选择其他浏览器 |
+| [uv](https://docs.astral.sh/uv/) | 始终 | `PATH`，并用 `uv tool update-shell` 把工具目录也加入 `PATH`。 |
+| [Git](https://git-scm.com/) | 始终 | `PATH`。 |
+| [ffmpeg](https://ffmpeg.org/) | 始终 | `PATH`。 |
+| [Deno](https://deno.com/) 等 JS 运行时 | YouTube | `PATH`。 |
+| Google Chrome | 需要登录的网站 | 安装即可，也可用 `MEDIA_DOWNLOAD_BROWSER_CHANNEL` 选择其他浏览器。 |
 
 安装服务器，并用空输入运行一次，把运行时包也提前装好。
 
@@ -80,9 +80,9 @@ MCP 客户端 ──stdio──> model-compose (mcp-server 控制器)
 
 | 环境变量 | 默认值 | 示例 | 说明 |
 | :---: | :---: | --- | --- |
-| `MEDIA_DOWNLOAD_DIRECTORY` | `~/Downloads/media` | | 文件保存位置 |
-| `MEDIA_DOWNLOAD_BROWSER_PROFILE` | ✗ | | 用于保持登录状态的浏览器配置目录的绝对路径。留空时服务器停止后登录状态也会丢失 |
-| `MEDIA_DOWNLOAD_BROWSER_CHANNEL` | `chrome` | `chrome`、`msedge` 等 | 要打开的浏览器 |
+| `MEDIA_DOWNLOAD_DIRECTORY` | `~/Downloads/media` | | 文件保存位置。 |
+| `MEDIA_DOWNLOAD_BROWSER_PROFILE` | ✗ | | 用于保持登录状态的浏览器配置目录的绝对路径。留空时服务器停止后登录状态也会丢失。 |
+| `MEDIA_DOWNLOAD_BROWSER_CHANNEL` | `chrome` | `chrome`、`msedge` 等 | 要打开的浏览器。 |
 
 ## 需要登录的网站
 

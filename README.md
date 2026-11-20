@@ -8,11 +8,11 @@ A local MCP server that exposes [model-compose](https://github.com/hanyeol/model
 
 | Tool | Needed for | Where |
 | :---: | :---: | --- |
-| [uv](https://docs.astral.sh/uv/) | Always | `PATH`, then run `uv tool update-shell` to add its tool directory to `PATH` |
-| [Git](https://git-scm.com/) | Always | `PATH` |
-| [ffmpeg](https://ffmpeg.org/) | Always | `PATH` |
-| A JS runtime such as [Deno](https://deno.com/) | YouTube | `PATH` |
-| Google Chrome | Sites that need you to sign in | Installed, or pick another browser with `MEDIA_DOWNLOAD_BROWSER_CHANNEL` |
+| [uv](https://docs.astral.sh/uv/) | Always | `PATH`, then run `uv tool update-shell` to add its tool directory to `PATH`. |
+| [Git](https://git-scm.com/) | Always | `PATH`. |
+| [ffmpeg](https://ffmpeg.org/) | Always | `PATH`. |
+| A JS runtime such as [Deno](https://deno.com/) | YouTube | `PATH`. |
+| Google Chrome | Sites that need you to sign in | Installed, or pick another browser with `MEDIA_DOWNLOAD_BROWSER_CHANNEL`. |
 
 Install the server and run it once with empty input so it also installs its runtime packages.
 
@@ -80,9 +80,9 @@ Files land in `MEDIA_DOWNLOAD_DIRECTORY` as `<run_id>.<extension>`, and `downloa
 
 | Environment variable | Default | Example | Description |
 | :---: | :---: | --- | --- |
-| `MEDIA_DOWNLOAD_DIRECTORY` | `~/Downloads/media` | | Where files are saved |
-| `MEDIA_DOWNLOAD_BROWSER_PROFILE` | ✗ | | Absolute path of a browser profile directory that keeps you signed in. When empty, the sign-in is lost when the server stops |
-| `MEDIA_DOWNLOAD_BROWSER_CHANNEL` | `chrome` | `chrome`, `msedge` and so on | Browser to open |
+| `MEDIA_DOWNLOAD_DIRECTORY` | `~/Downloads/media` | | Where files are saved. |
+| `MEDIA_DOWNLOAD_BROWSER_PROFILE` | ✗ | | Absolute path of a browser profile directory that keeps you signed in. When empty, the sign-in is lost when the server stops. |
+| `MEDIA_DOWNLOAD_BROWSER_CHANNEL` | `chrome` | `chrome`, `msedge` and so on | Browser to open. |
 
 ## Sites That Need Signing In
 
