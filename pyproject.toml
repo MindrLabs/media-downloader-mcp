@@ -5,7 +5,7 @@ description = "Let Claude and other MCP clients download videos, audio and subti
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-requires-python = ">=3.10"
+requires-python = ">=3.14"
 dependencies = [
     "model-compose>=0.4.120",
 ]
