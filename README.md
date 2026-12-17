@@ -43,12 +43,12 @@ Run the server once with empty input so uvx downloads it and its packages.
 
 ```bash
 # macOS and Linux
-uvx --from git+https://github.com/MindrLabs/media-downloader-mcp@v0.3.10 media-downloader-mcp < /dev/null
+uvx --from git+https://github.com/MindrLabs/media-downloader-mcp@v0.3.11 media-downloader-mcp < /dev/null
 ```
 
 ```powershell
 # Windows
-cmd /c "uvx --from git+https://github.com/MindrLabs/media-downloader-mcp@v0.3.10 media-downloader-mcp < NUL"
+cmd /c "uvx --from git+https://github.com/MindrLabs/media-downloader-mcp@v0.3.11 media-downloader-mcp < NUL"
 ```
 
 Register the server in your MCP client config.
@@ -60,7 +60,7 @@ Register the server in your MCP client config.
       "command": "uvx",
       "args": [
         "--from",
-        "git+https://github.com/MindrLabs/media-downloader-mcp@v0.3.10",
+        "git+https://github.com/MindrLabs/media-downloader-mcp@v0.3.11",
         "media-downloader-mcp"
       ],
       "env": {
@@ -75,7 +75,7 @@ Register the server in your MCP client config.
 In Claude Code, one command registers it.
 
 ```bash
-claude mcp add media-downloader-mcp -e MEDIA_DOWNLOAD_DIRECTORY=~/Downloads/media -- uvx --from git+https://github.com/MindrLabs/media-downloader-mcp@v0.3.10 media-downloader-mcp
+claude mcp add media-downloader-mcp -e MEDIA_DOWNLOAD_DIRECTORY=~/Downloads/media -- uvx --from git+https://github.com/MindrLabs/media-downloader-mcp@v0.3.11 media-downloader-mcp
 ```
 
 If the client fails with `spawn uvx ENOENT`, set `command` to the absolute path that `which uvx` prints on macOS and Linux or `where.exe uvx` prints on Windows.

@@ -2,6 +2,7 @@ import asyncio
 import os
 import shutil
 import sys
+from importlib.metadata import distributions
 from importlib.resources import as_file, files
 from pathlib import Path
 
@@ -35,13 +36,23 @@ async def list_tools(download_directory: Path) -> dict:
     return {tool.name: tool.inputSchema["properties"].keys() for tool in listing.tools}
 
 
+def installed_packages() -> set[str]:
+    return {distribution.metadata["Name"].lower() for distribution in distributions()}
+
+
 def test_server_exposes_download_tools(tmp_path: Path) -> None:
     assert SERVER_COMMAND, (
         "media-downloader-mcp is not installed in the test environment"
     )
 
+    packages_before = installed_packages()
     tools = asyncio.run(asyncio.wait_for(list_tools(tmp_path), timeout=120))
+    added_packages = installed_packages() - packages_before
 
+    assert not added_packages, (
+        f"Declare these packages in pyproject.toml: {sorted(added_packages)}, "
+        "then run `uv sync` to remove them from the virtualenv before rerunning"
+    )
     assert {"download_media", "fetch_subtitles"} <= tools.keys()
     assert {"url", "format"} <= tools["download_media"]
     assert {"url", "language"} <= tools["fetch_subtitles"]

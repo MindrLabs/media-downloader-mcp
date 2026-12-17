@@ -43,12 +43,12 @@ winget install Google.Chrome
 
 ```bash
 # macOS·Linux
-uvx --from git+https://github.com/MindrLabs/media-downloader-mcp@v0.3.10 media-downloader-mcp < /dev/null
+uvx --from git+https://github.com/MindrLabs/media-downloader-mcp@v0.3.11 media-downloader-mcp < /dev/null
 ```
 
 ```powershell
 # Windows
-cmd /c "uvx --from git+https://github.com/MindrLabs/media-downloader-mcp@v0.3.10 media-downloader-mcp < NUL"
+cmd /c "uvx --from git+https://github.com/MindrLabs/media-downloader-mcp@v0.3.11 media-downloader-mcp < NUL"
 ```
 
 MCP 클라이언트 설정에 서버를 등록합니다.
@@ -60,7 +60,7 @@ MCP 클라이언트 설정에 서버를 등록합니다.
       "command": "uvx",
       "args": [
         "--from",
-        "git+https://github.com/MindrLabs/media-downloader-mcp@v0.3.10",
+        "git+https://github.com/MindrLabs/media-downloader-mcp@v0.3.11",
         "media-downloader-mcp"
       ],
       "env": {
@@ -75,7 +75,7 @@ MCP 클라이언트 설정에 서버를 등록합니다.
 Claude Code에서는 명령 한 줄로 등록합니다.
 
 ```bash
-claude mcp add media-downloader-mcp -e MEDIA_DOWNLOAD_DIRECTORY=~/Downloads/media -- uvx --from git+https://github.com/MindrLabs/media-downloader-mcp@v0.3.10 media-downloader-mcp
+claude mcp add media-downloader-mcp -e MEDIA_DOWNLOAD_DIRECTORY=~/Downloads/media -- uvx --from git+https://github.com/MindrLabs/media-downloader-mcp@v0.3.11 media-downloader-mcp
 ```
 
 클라이언트가 `spawn uvx ENOENT`로 실패하면 macOS·Linux에서는 `which uvx`, Windows에서는 `where.exe uvx`가 출력하는 절대 경로를 `command`에 넣습니다.

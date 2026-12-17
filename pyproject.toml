@@ -1,23 +1,24 @@
 [project]
 name = "media-downloader-mcp"
-version = "0.3.10"
+version = "0.3.11"
 description = "Let Claude and other MCP clients download videos, audio and subtitles from any site."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.14"
 dependencies = [
-    "model-compose>=0.4.120",
+    "mcp>=1.10.1,<2.0",
+    "model-compose>=0.4.129",
     "pip",
     "playwright",
     "pysubs2",
+    "uvicorn",
     "webvtt-py",
     "yt-dlp[default,deno]",
 ]
 
 [dependency-groups]
 dev = [
-    "mcp",
     "pytest",
     "ruff",
 ]

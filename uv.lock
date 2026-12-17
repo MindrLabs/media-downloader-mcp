@@ -133,15 +133,6 @@ wheels = [
 ]
 
 [[package]]
-name = "annotated-doc"
-version = "0.0.5"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/5a/8e/38aa427ed5402449e226975b649c5dc73ccadfefeb95e6aecb8f8ea4b6b6/annotated_doc-0.0.5.tar.gz", hash = "sha256:c7e58ce09192557605d8bbd92836d7e1d520ac9580096042c0bfd197efacf1bb", size = 10758, upload-time = "2026-07-28T13:50:58.129Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/3e/30/e900b21425a860e195f32e37657aa1f7c7f2b1bfb26f03ca209b90933c06/annotated_doc-0.0.5-py3-none-any.whl", hash = "sha256:117bac03a25ede5df5440e855b32d556049ca169ead221505badf432fed4b101", size = 5302, upload-time = "2026-07-28T13:50:57.239Z" },
-]
-
-[[package]]
 name = "annotated-types"
 version = "0.8.0"
 source = { registry = "https://pypi.org/simple" }
@@ -484,37 +475,6 @@ wheels = [
 ]
 
 [[package]]
-name = "docker"
-version = "7.2.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "pywin32", marker = "sys_platform == 'win32'" },
-    { name = "requests" },
-    { name = "urllib3" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/88/7f/731ff914b0255d3d065f45fd4e626d4b8c95dbcbaada049f337a6ac16410/docker-7.2.0.tar.gz", hash = "sha256:cebb93773d334f778e023a7ee352a8d6e13ab1bd3b863a4d4a59dec897df43ac", size = 118731, upload-time = "2026-07-09T14:53:46.39Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/75/23/529140fe1aab80fc6992f93a706deec709140a6397439139a054e1515c45/docker-7.2.0-py3-none-any.whl", hash = "sha256:a3f45fdeb9165e2d25d9a1d02ddf3bc70fb572cf5ebbf9b58558c22caf29b71f", size = 148775, upload-time = "2026-07-09T14:53:45.224Z" },
-]
-
-[[package]]
-name = "fastapi"
-version = "0.150.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "annotated-doc" },
-    { name = "opentelemetry-api" },
-    { name = "pydantic" },
-    { name = "starlette" },
-    { name = "typing-extensions" },
-    { name = "typing-inspection" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/35/ae/3c8fe5ea133a13dbdb0c84e586087aa811f311cb11b00efdb11c364793e6/fastapi-0.150.0.tar.gz", hash = "sha256:97583806e6de1b6fc299866bdb88730fa311ff640829af876c9e847f4c3a3b29", size = 483799, upload-time = "2026-10-19T22:39:44.108Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/14/41/7c472e281c147dae4f1dd4a85d9a1b7f6ce8b919e4053f14c83abb1488c7/fastapi-0.150.0-py3-none-any.whl", hash = "sha256:e566bc3f1347cfacf61f2f9ea1d7ab4576fbcff02eb9747c2807b8ced16d9e9a", size = 145281, upload-time = "2026-10-19T22:39:42.71Z" },
-]
-
-[[package]]
 name = "frozenlist"
 version = "1.8.0"
 source = { registry = "https://pypi.org/simple" }
@@ -720,66 +680,61 @@ wheels = [
 
 [[package]]
 name = "media-downloader-mcp"
-version = "0.3.10"
+version = "0.3.11"
 source = { editable = "." }
 dependencies = [
+    { name = "mcp" },
     { name = "model-compose" },
     { name = "pip" },
     { name = "playwright" },
     { name = "pysubs2" },
+    { name = "uvicorn" },
     { name = "webvtt-py" },
     { name = "yt-dlp", extra = ["default", "deno"] },
 ]
 
 [package.dev-dependencies]
 dev = [
-    { name = "mcp" },
     { name = "pytest" },
     { name = "ruff" },
 ]
 
 [package.metadata]
 requires-dist = [
-    { name = "model-compose", specifier = ">=0.4.120" },
+    { name = "mcp", specifier = ">=1.10.1,<2.0" },
+    { name = "model-compose", specifier = ">=0.4.129" },
     { name = "pip" },
     { name = "playwright" },
     { name = "pysubs2" },
+    { name = "uvicorn" },
     { name = "webvtt-py" },
     { name = "yt-dlp", extras = ["default", "deno"] },
 ]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "mcp" },
     { name = "pytest" },
     { name = "ruff" },
 ]
 
 [[package]]
 name = "model-compose"
-version = "0.4.120"
+version = "0.4.129"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiofiles" },
     { name = "aiohttp" },
-    { name = "brotlicffi" },
     { name = "click" },
-    { name = "docker" },
-    { name = "fastapi" },
-    { name = "mcp" },
     { name = "packaging" },
     { name = "pillow" },
     { name = "pydantic" },
     { name = "python-dotenv" },
     { name = "pyyaml" },
-    { name = "requests" },
     { name = "ulid" },
-    { name = "uvicorn" },
-    { name = "websockets" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/04/57/d5a79044d7357144b4e1cb147d80b5478a39fe40fa7bf9f4dcc23639bab6/model_compose-0.4.120.tar.gz", hash = "sha256:c6e6ecfd5730679f33596debd9196a6e0e0620521fe0510e1fbf1897c1efa1bf", size = 1277937, upload-time = "2026-10-21T04:50:28.82Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/5b/0c/86799a8e477be6cb3eee3a4ec2fa52a58699e18703648bec5df6f309fb5e/model_compose-0.4.129.tar.gz", hash = "sha256:7498e611d636a1ffeaf9dc2f21a7e46a1b2d1a12f5b78bb6c66dea8d7a1c1492", size = 1585660, upload-time = "2026-12-12T06:32:31.934Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/bb/b0/10b1b25046baedc2ff1bed79f61211405b14de9ceb921256866833680c15/model_compose-0.4.120-py3-none-any.whl", hash = "sha256:28436442058b7e36bad48fbf0d26375d82a5f92b012b825291a95496625af203", size = 2274501, upload-time = "2026-10-21T04:50:26.986Z" },
+    { url = "https://files.pythonhosted.org/packages/75/ae/c10cce4f930386f60e801e3c56c8387c0b303beb96fd4fd98d9d45bde160/model_compose-0.4.129-py3-none-any.whl", hash = "sha256:b7a236fa799ce34b1c63dbde835ac8ec22a0835d529ddce1e1a1b210ddc38e62", size = 2773415, upload-time = "2026-12-12T06:32:30.215Z" },
 ]
 
 [[package]]
@@ -884,18 +839,6 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/df/70/1675da133ea92227da41bf5b24e1c66be597ff736a1533ade41da986852f/mutagen-1.48.1.tar.gz", hash = "sha256:8f95637ab9f6f305cec6bd1294e197debe207998e3e068596563c74f86b0a173", size = 1276978, upload-time = "2026-06-25T09:47:32.443Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/47/d8/a29e4e3991765e7ce4ed1f7e4074fe1ba9da03e0048639734de60f9cadb9/mutagen-1.48.1-py3-none-any.whl", hash = "sha256:4f077fe87d3fc7fba259aa63d8c026b18382ca6a42ef37c61e16f1b1b5b82fe7", size = 195706, upload-time = "2026-06-25T09:47:30.296Z" },
-]
-
-[[package]]
-name = "opentelemetry-api"
-version = "1.45.1"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "typing-extensions" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/2e/02/6e0ae9cc61bd3169d401077b507b3ebc344745171e1051ab430be012dcd9/opentelemetry_api-1.45.1.tar.gz", hash = "sha256:aa38ed19bcc084ba42782a73255b3582283eced7ad6dddbd6695189e69adfb75", size = 72804, upload-time = "2026-10-06T17:32:58.133Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/1e/41/f7dcf80b81ee8e71c1a2b59f14208bc723edbd89ed027a73b175abf6348e/opentelemetry_api-1.45.1-py3-none-any.whl", hash = "sha256:b31553efa588ae44bc306f863c785c5333a9ecc091248c6ee68b4b6c87fdedfb", size = 60256, upload-time = "2026-10-06T17:32:33.506Z" },
 ]
 
 [[package]]

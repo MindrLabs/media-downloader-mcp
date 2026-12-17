@@ -43,12 +43,12 @@ winget install Google.Chrome
 
 ```bash
 # macOS 和 Linux
-uvx --from git+https://github.com/MindrLabs/media-downloader-mcp@v0.3.10 media-downloader-mcp < /dev/null
+uvx --from git+https://github.com/MindrLabs/media-downloader-mcp@v0.3.11 media-downloader-mcp < /dev/null
 ```
 
 ```powershell
 # Windows
-cmd /c "uvx --from git+https://github.com/MindrLabs/media-downloader-mcp@v0.3.10 media-downloader-mcp < NUL"
+cmd /c "uvx --from git+https://github.com/MindrLabs/media-downloader-mcp@v0.3.11 media-downloader-mcp < NUL"
 ```
 
 在 MCP 客户端配置中注册服务器。
@@ -60,7 +60,7 @@ cmd /c "uvx --from git+https://github.com/MindrLabs/media-downloader-mcp@v0.3.10
       "command": "uvx",
       "args": [
         "--from",
-        "git+https://github.com/MindrLabs/media-downloader-mcp@v0.3.10",
+        "git+https://github.com/MindrLabs/media-downloader-mcp@v0.3.11",
         "media-downloader-mcp"
       ],
       "env": {
@@ -75,7 +75,7 @@ cmd /c "uvx --from git+https://github.com/MindrLabs/media-downloader-mcp@v0.3.10
 在 Claude Code 中用一条命令即可注册。
 
 ```bash
-claude mcp add media-downloader-mcp -e MEDIA_DOWNLOAD_DIRECTORY=~/Downloads/media -- uvx --from git+https://github.com/MindrLabs/media-downloader-mcp@v0.3.10 media-downloader-mcp
+claude mcp add media-downloader-mcp -e MEDIA_DOWNLOAD_DIRECTORY=~/Downloads/media -- uvx --from git+https://github.com/MindrLabs/media-downloader-mcp@v0.3.11 media-downloader-mcp
 ```
 
 如果客户端报错 `spawn uvx ENOENT`，就把 `which uvx`（macOS 和 Linux）或 `where.exe uvx`（Windows）输出的绝对路径填进 `command`。
