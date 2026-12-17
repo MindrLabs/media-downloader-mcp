@@ -2,10 +2,17 @@ import asyncio
 import os
 import shutil
 import sys
+from importlib.resources import as_file, files
 from pathlib import Path
 
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
+from mindor.core.compose.requirement import RequirementCollector
+from mindor.core.foundation.package.installer import (
+    is_requirement_satisfied,
+    parse_requirement,
+)
+from mindor.dsl.loader import load_compose_config
 
 SERVER_COMMAND = shutil.which(
     "media-downloader-mcp", path=str(Path(sys.executable).parent)
@@ -38,3 +45,25 @@ def test_server_exposes_download_tools(tmp_path: Path) -> None:
     assert {"download_media", "fetch_subtitles"} <= tools.keys()
     assert {"url", "format"} <= tools["download_media"]
     assert {"url", "language"} <= tools["fetch_subtitles"]
+
+
+def test_driver_requirements_are_declared() -> None:
+    with as_file(files("media_downloader_mcp") / "model-compose.yml") as compose_file:
+        config = load_compose_config(".", [compose_file], {})
+
+    requirements = [
+        requirement
+        for group in RequirementCollector(config).collect().values()
+        for requirement in group
+    ]
+    missing = []
+
+    for requirement in requirements:
+        package_spec, _, repository = requirement.spec.partition("@")
+        parsed = parse_requirement(package_spec)
+
+        if not parsed or not is_requirement_satisfied(parsed, repository or None):
+            missing.append(requirement.spec)
+
+    assert requirements
+    assert not missing, f"Declare these driver packages in pyproject.toml: {missing}"

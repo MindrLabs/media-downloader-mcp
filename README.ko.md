@@ -8,35 +8,61 @@
 
 | 도구 | 필요한 경우 | 위치 |
 | :---: | :---: | --- |
-| [uv](https://docs.astral.sh/uv/) | 항상 | `PATH`, `uv tool update-shell`로 도구 디렉터리도 `PATH`에 추가 |
+| [uv](https://docs.astral.sh/uv/) | 항상 | `PATH` |
 | [Git](https://git-scm.com/) | 항상 | `PATH` |
 | [ffmpeg](https://ffmpeg.org/) | 항상 | `PATH` |
-| [Deno](https://deno.com/) 같은 JS 런타임 | YouTube | `PATH` |
 | Google Chrome | 로그인이 필요한 사이트 | 설치만, 다른 브라우저는 `MEDIA_DOWNLOAD_BROWSER_CHANNEL`로 선택 |
 
-서버를 설치하고 빈 입력으로 한 번 실행해 런타임 패키지까지 미리 설치합니다.
-
-> 런타임 패키지를 미리 설치해야 첫 연결이 타임아웃에 걸리지 않습니다.
+아래 명령으로 설치하고 새 터미널을 열어 `PATH`에 반영합니다.
 
 ```bash
-# macOS·Linux
-uv tool install git+https://github.com/MindrLabs/media-downloader-mcp@v0.3.9
-media-downloader-mcp < /dev/null
+# macOS
+brew install uv git ffmpeg
+brew install --cask google-chrome
+```
+
+```bash
+# Debian·Ubuntu
+curl -LsSf https://astral.sh/uv/install.sh | sh
+sudo apt update && sudo apt install git ffmpeg
+wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+sudo apt install ./google-chrome-stable_current_amd64.deb
 ```
 
 ```powershell
 # Windows
-uv tool install git+https://github.com/MindrLabs/media-downloader-mcp@v0.3.9
-cmd /c "media-downloader-mcp < NUL"
+winget install astral-sh.uv
+winget install Git.Git
+winget install Gyan.FFmpeg
+winget install Google.Chrome
 ```
 
-MCP 클라이언트 설정에 설치한 명령을 등록합니다.
+빈 입력으로 서버를 한 번 실행해 uvx가 서버와 패키지를 내려받게 합니다.
+
+> 패키지를 미리 받아야 첫 연결이 타임아웃에 걸리지 않습니다.
+
+```bash
+# macOS·Linux
+uvx --from git+https://github.com/MindrLabs/media-downloader-mcp@v0.3.10 media-downloader-mcp < /dev/null
+```
+
+```powershell
+# Windows
+cmd /c "uvx --from git+https://github.com/MindrLabs/media-downloader-mcp@v0.3.10 media-downloader-mcp < NUL"
+```
+
+MCP 클라이언트 설정에 서버를 등록합니다.
 
 ```json
 {
   "mcpServers": {
     "media-downloader-mcp": {
-      "command": "media-downloader-mcp",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/MindrLabs/media-downloader-mcp@v0.3.10",
+        "media-downloader-mcp"
+      ],
       "env": {
         "MEDIA_DOWNLOAD_DIRECTORY": "~/Downloads/media",
         "MEDIA_DOWNLOAD_BROWSER_PROFILE": "/absolute/path/to/browser-profile"
@@ -49,8 +75,12 @@ MCP 클라이언트 설정에 설치한 명령을 등록합니다.
 Claude Code에서는 명령 한 줄로 등록합니다.
 
 ```bash
-claude mcp add media-downloader-mcp -- media-downloader-mcp
+claude mcp add media-downloader-mcp -e MEDIA_DOWNLOAD_DIRECTORY=~/Downloads/media -- uvx --from git+https://github.com/MindrLabs/media-downloader-mcp@v0.3.10 media-downloader-mcp
 ```
+
+클라이언트가 `spawn uvx ENOENT`로 실패하면 macOS·Linux에서는 `which uvx`, Windows에서는 `where.exe uvx`가 출력하는 절대 경로를 `command`에 넣습니다.
+
+업그레이드하려면 클라이언트 설정과 빈 입력 실행 명령의 태그를 새 릴리스로 바꾸고 빈 입력 실행 명령을 다시 실행합니다. 사이트가 바뀌어 yt-dlp를 최신으로 받아야 하면 클라이언트를 종료하고 `uv cache clean`과 빈 입력 실행 명령을 실행한 뒤 클라이언트를 다시 시작합니다.
 
 ## 흐름
 

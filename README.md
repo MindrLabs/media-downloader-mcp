@@ -8,35 +8,61 @@ A local MCP server that exposes [model-compose](https://github.com/hanyeol/model
 
 | Tool | Needed for | Where |
 | :---: | :---: | --- |
-| [uv](https://docs.astral.sh/uv/) | Always | `PATH`, then run `uv tool update-shell` to add its tool directory to `PATH`. |
+| [uv](https://docs.astral.sh/uv/) | Always | `PATH`. |
 | [Git](https://git-scm.com/) | Always | `PATH`. |
 | [ffmpeg](https://ffmpeg.org/) | Always | `PATH`. |
-| A JS runtime such as [Deno](https://deno.com/) | YouTube | `PATH`. |
 | Google Chrome | Sites that need you to sign in | Installed, or pick another browser with `MEDIA_DOWNLOAD_BROWSER_CHANNEL`. |
 
-Install the server and run it once with empty input so it also installs its runtime packages.
-
-> Installing the runtime packages first keeps the first connection from timing out.
+Install them with the commands below, then open a new terminal so `PATH` picks them up.
 
 ```bash
-# macOS and Linux
-uv tool install git+https://github.com/MindrLabs/media-downloader-mcp@v0.3.9
-media-downloader-mcp < /dev/null
+# macOS
+brew install uv git ffmpeg
+brew install --cask google-chrome
+```
+
+```bash
+# Debian and Ubuntu
+curl -LsSf https://astral.sh/uv/install.sh | sh
+sudo apt update && sudo apt install git ffmpeg
+wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+sudo apt install ./google-chrome-stable_current_amd64.deb
 ```
 
 ```powershell
 # Windows
-uv tool install git+https://github.com/MindrLabs/media-downloader-mcp@v0.3.9
-cmd /c "media-downloader-mcp < NUL"
+winget install astral-sh.uv
+winget install Git.Git
+winget install Gyan.FFmpeg
+winget install Google.Chrome
 ```
 
-Register the installed command in your MCP client config.
+Run the server once with empty input so uvx downloads it and its packages.
+
+> Downloading the packages first keeps the first connection from timing out.
+
+```bash
+# macOS and Linux
+uvx --from git+https://github.com/MindrLabs/media-downloader-mcp@v0.3.10 media-downloader-mcp < /dev/null
+```
+
+```powershell
+# Windows
+cmd /c "uvx --from git+https://github.com/MindrLabs/media-downloader-mcp@v0.3.10 media-downloader-mcp < NUL"
+```
+
+Register the server in your MCP client config.
 
 ```json
 {
   "mcpServers": {
     "media-downloader-mcp": {
-      "command": "media-downloader-mcp",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/MindrLabs/media-downloader-mcp@v0.3.10",
+        "media-downloader-mcp"
+      ],
       "env": {
         "MEDIA_DOWNLOAD_DIRECTORY": "~/Downloads/media",
         "MEDIA_DOWNLOAD_BROWSER_PROFILE": "/absolute/path/to/browser-profile"
@@ -49,8 +75,12 @@ Register the installed command in your MCP client config.
 In Claude Code, one command registers it.
 
 ```bash
-claude mcp add media-downloader-mcp -- media-downloader-mcp
+claude mcp add media-downloader-mcp -e MEDIA_DOWNLOAD_DIRECTORY=~/Downloads/media -- uvx --from git+https://github.com/MindrLabs/media-downloader-mcp@v0.3.10 media-downloader-mcp
 ```
+
+If the client fails with `spawn uvx ENOENT`, set `command` to the absolute path that `which uvx` prints on macOS and Linux or `where.exe uvx` prints on Windows.
+
+To upgrade, change the tag in your client config and in the empty-input command to a newer release, then run the empty-input command again. To get the latest yt-dlp when a site stops working, quit the client, run `uv cache clean` and the empty-input command, then start the client again.
 
 ## Flow
 
